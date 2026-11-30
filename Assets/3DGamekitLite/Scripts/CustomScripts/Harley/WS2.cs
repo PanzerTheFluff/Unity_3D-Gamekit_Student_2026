@@ -31,11 +31,7 @@ public class WS2 : MonoBehaviour
     {
         Debug.Log(elementKraft);
 
-        Debug.Log(CharacterInformation.name);
-
         Debug.Log(highScores[2]);
-
-        foreach (CharacterInformation) ;
     }
 
     // Update is called once per frame
