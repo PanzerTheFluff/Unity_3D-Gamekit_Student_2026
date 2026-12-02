@@ -16,21 +16,24 @@ public class MusicTrigger : MonoBehaviour
     public string eventName = "BackgroundMusic";
     public bool destroyAfterTrigger = false; 
     private bool isPlaying = false;
-    private void OnTriggerEnter(Collider other)
+    
+    private void OnTriggerEnter(Collider other) //när något colliderar med oss
     {
-        if (other.CompareTag(targetTag) == false)
+        if (other.CompareTag(targetTag) == false) //om deras tagg inte är target tag (player)
         {
-            return;
+            return; //inget händer
         }
 
-        switch (selectedAction)
+        switch (selectedAction) //om deras tagg är "player" gör detta:
         {
-            case FMODAction.Play:
-                if (isPlaying == true)
+            case FMODAction.Play: //case (betyder typ "I detta fall...") gör denna FMOD action: Play
+                if (isPlaying == true) //ifall FMODAction.play redan är aktiv, debugga och ta bort all progress
                 {
                     Debug.Log(eventName + " spelas redan och kan inte triggas igen");
                     break;
                 }
+                AudioManager.Instance.isPlaying = true;
+                
                 Debug.Log("Spelaren gick in i " + eventName + " (Spelar musik)");
                 isPlaying = true;
                 break;
