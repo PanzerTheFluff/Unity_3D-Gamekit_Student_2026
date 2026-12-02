@@ -15,6 +15,7 @@ public class AudioManager : MonoBehaviour
          Pause
      }
     public static AudioManager Instance;
+    [SerializeField] private EventInstance musicName;
     public bool isPlaying = false;
 
     private void Awake()
@@ -37,9 +38,15 @@ public class AudioManager : MonoBehaviour
         if(isPlaying == true)
         {
             Debug.Log("nu borde musik spelas");
+            Play();
+            isPlaying = false;
         }
     }
-    
+
+    public void Play()
+    {
+            Debug.Log("mp.3 spelas up");
+    }
     
 }
     
