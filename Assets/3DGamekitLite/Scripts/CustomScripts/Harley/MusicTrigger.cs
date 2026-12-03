@@ -1,5 +1,6 @@
 using UnityEngine;
-
+using FMODUnity;
+using FMOD.Studio;
 public enum FMODAction
 {
     Play,
@@ -9,6 +10,7 @@ public enum FMODAction
 
 public class MusicTrigger : MonoBehaviour
 {
+    public FMODUnity.EventReference MyEvent;
     public string targetTag = "Player";
     public string parameterName = "Elevation";
     public float parameterValue = 1.0f;
@@ -23,21 +25,21 @@ public class MusicTrigger : MonoBehaviour
         {
             return; //inget händer
         }
-
+        else
         switch (selectedAction) //om deras tagg är "player" gör detta:
         {
             case FMODAction.Play: //case (betyder typ "I detta fall...") gör denna FMOD action: Play
                 if (isPlaying == true) //ifall FMODAction.play redan är aktiv, debugga och ta bort all progress
                 {
-                    Debug.Log(eventName + " spelas redan och kan inte triggas igen");
+                    Debug.Log(eventName + " spelas redan");
                     break;
                 }
-                AudioManager.Instance.isPlaying = true;
-                
-                Debug.Log("Spelaren gick in i " + eventName + " (Spelar musik)");
-                isPlaying = true;
-                break;
-
+                else
+                {
+                    Debug.Log("Spelaren gick in i " + eventName + " (Spelar musik)");
+                    AudioManager.Instance.Play(MyEvent);
+                    break;
+                }
             case FMODAction.Stop:
                 Debug.Log("Spelaren gick in i " + eventName + " (Stoppar musik)");
                 break;

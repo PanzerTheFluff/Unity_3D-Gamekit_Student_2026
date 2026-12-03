@@ -745,8 +745,8 @@ MonoBehaviour:
   switchSettingsMigration: 1
   HasSourceProject: 1
   HasPlatforms: 1
-  sourceProjectPath: ../../FMOD_romanti_projekt/FMOD_romantik_projekt/Fmod_romantik_projekt/Fmod_romantik_projekt.fspro
-  sourceBankPath: ../../FMOD_romanti_projekt/FMOD_romantik_projekt/Fmod_romantik_projekt/Build
+  sourceProjectPath: ../../FMOD_romantik_projekt/FMOD_romantik_projekt.fspro
+  sourceBankPath: ../../FMOD_romantik_projekt/Build
   sourceBankPathUnformatted: 
   BankRefreshCooldown: 5
   ShowBankRefreshWindow: 1
@@ -767,7 +767,8 @@ MonoBehaviour:
   VirtualChannelSettings: []
   RealChannelSettings: []
   Plugins: []
-  MasterBanks: []
+  MasterBanks:
+  - Master
   Banks: []
   BanksToLoad: []
   LiveUpdatePort: 9264
@@ -781,7 +782,7 @@ MonoBehaviour:
   SharedLibraryUpdateStage: 0
   SharedLibraryTimeSinceStart: 0
   CurrentVersion: 131637
-  HideSetupWizard: 0
+  HideSetupWizard: 1
   LastEventReferenceScanVersion: 131637
   Platforms:
   - {fileID: -4058964826533372033}

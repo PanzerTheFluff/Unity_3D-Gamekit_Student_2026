@@ -80,7 +80,7 @@ public class SurvivalMod : MonoBehaviour
     {
         int randomBottles = Random.Range(1, 4);
         waterBottles += randomBottles;
-        Debug.Log("Hittade " + randomBottles + "vattenflaskor! Totalt: " + waterBottles);
+        Debug.Log("Hittade " + randomBottles + " vattenflaskor! Totalt: " + waterBottles);
     }
     
 }

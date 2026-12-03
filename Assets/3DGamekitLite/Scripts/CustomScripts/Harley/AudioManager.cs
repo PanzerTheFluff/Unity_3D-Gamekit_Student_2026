@@ -5,7 +5,8 @@ using FMOD.Studio;
 
 public class AudioManager : MonoBehaviour
 {
-    
+    public FMODUnity.EventReference MyEvent; 
+   
     public enum FMODAction
      {
          Play,
@@ -32,20 +33,12 @@ public class AudioManager : MonoBehaviour
             DontDestroyOnLoad(gameObject);
         }
     }
-
-    public void Update()
+    public void Play(EventReference MyEvent)
     {
-        if(isPlaying == true)
-        {
-            Debug.Log("nu borde musik spelas");
-            Play();
-            isPlaying = false;
-        }
-    }
-
-    public void Play()
-    {
-            Debug.Log("mp.3 spelas up");
+        musicName = RuntimeManager.CreateInstance(MyEvent);
+        musicName.start();
+        isPlaying = true;
+        Debug.Log("mp.3 spelas up");
     }
     
 }
