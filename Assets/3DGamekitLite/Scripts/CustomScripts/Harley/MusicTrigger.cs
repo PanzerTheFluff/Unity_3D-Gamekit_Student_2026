@@ -38,12 +38,14 @@ public class MusicTrigger : MonoBehaviour
                 {
                     Debug.Log("Spelaren gick in i " + eventName + " (Spelar musik)");
                     AudioManager.Instance.Play(MyEvent);
+                    isPlaying = true;
                     break;
                 }
             case FMODAction.Stop:
                 Debug.Log("Spelaren gick in i " + eventName + " (Stoppar musik)");
+                AudioManager.Instance.Stop();
+                isPlaying = false;
                 break;
-
             case FMODAction.SetParameter:
                 Debug.Log("Ändrar parameter " + parameterName + " till " + parameterValue);
                 break;

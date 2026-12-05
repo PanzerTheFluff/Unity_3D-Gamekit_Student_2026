@@ -5,8 +5,6 @@ using FMOD.Studio;
 
 public class AudioManager : MonoBehaviour
 {
-    public FMODUnity.EventReference MyEvent; 
-   
     public enum FMODAction
      {
          Play,
@@ -17,8 +15,6 @@ public class AudioManager : MonoBehaviour
      }
     public static AudioManager Instance;
     [SerializeField] private EventInstance musicName;
-    public bool isPlaying = false;
-
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -37,8 +33,13 @@ public class AudioManager : MonoBehaviour
     {
         musicName = RuntimeManager.CreateInstance(MyEvent);
         musicName.start();
-        isPlaying = true;
         Debug.Log("mp.3 spelas up");
+    }
+
+    public void Stop()
+    {
+        musicName.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+        Debug.Log("Stoppar musik");
     }
     
 }
