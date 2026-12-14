@@ -15,6 +15,7 @@ namespace Gamekit3D
         public float detectionAngle = 270;
         public float maxHeightDifference = 1.0f;
         public LayerMask viewBlockerLayerMask;
+        //public GameObject CompareTag("Boss")
 
         /// <summary>
         /// Check if the player is visible according to that Scanner parameter.
@@ -22,7 +23,7 @@ namespace Gamekit3D
         /// <param name="detector">The transform from which run the detection</param>
         /// /// <param name="useHeightDifference">If the computation should comapre the height difference to the maxHeightDifference value or ignore</param>
         /// <returns>The player controller if visible, null otherwise</returns>
-        public PlayerController Detect(Transform detector, bool useHeightDifference = true)
+        public PlayerController Detect(Transform detector, bool useHeightDifference = true, bool isBoss = false)
         {
             //if either the player is not spwned or they are spawning, we do not target them
             if (PlayerController.instance == null || PlayerController.instance.respawning)
@@ -58,7 +59,17 @@ namespace Gamekit3D
                         viewBlockerLayerMask, QueryTriggerInteraction.Ignore);
 
                     if (canSee)
-                        return PlayerController.instance;
+                    {
+                        if (isBoss == true) //&& GrenadierBehaviour.peramater(<-- replace this) == 0
+                        {
+                            AudioManager.Instance.Stop();
+                            AudioManager.Instance.PlayBoss();
+                        }
+                       return PlayerController.instance; 
+                    }
+                        
+                    
+                    
                 }
             }
 

@@ -15,6 +15,26 @@ public class AudioManager : MonoBehaviour
      }
     public static AudioManager Instance;
     [SerializeField] private EventInstance musicName;
+
+    [Header("Game Over")]
+    public FMODUnity.EventReference gameOverStinger;
+
+    [Header("Background music")] 
+    public FMODUnity.EventReference zone1;
+    public FMODUnity.EventReference zone2;
+    public FMODUnity.EventReference zone3;
+    public FMODUnity.EventReference zone4;
+    public FMODUnity.EventReference zone5;
+
+    [Header("Boss")] 
+    public FMODUnity.EventReference bossTheme;
+
+    public int bossStageValue;
+    public string bossParamName;
+
+    [Header("Combat")] 
+    public FMODUnity.EventReference combo;
+    
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -40,7 +60,35 @@ public class AudioManager : MonoBehaviour
     {
         musicName.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
         Debug.Log("Stoppar musik");
+        
     }
+    
+    public void PlayGameOverStinger()
+    {
+        RuntimeManager.PlayOneShot(gameOverStinger);
+
+        GameObject boss = GameObject.Find("Grenadier");
+        Debug.Log("Boss " + boss);
+        
+    }
+
+    public void PlayBoss()
+    {
+        RuntimeManager.CreateInstance(bossTheme);
+        Debug.Log("playing boss theme");
+    }
+    
+    public void IncrementBossStage()
+    {
+        bossStageValue++;
+        //combatInstance.setParamaterByName(bossParamName, bossStageValue);
+    }
+
+    public void ResetBossStageValue()
+    {
+        
+    }
+    //reset bossStageValue
     
 }
     

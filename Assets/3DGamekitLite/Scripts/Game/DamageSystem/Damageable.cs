@@ -102,7 +102,16 @@ namespace Gamekit3D
             currentHitPoints -= data.amount;
 
             if (currentHitPoints <= 0)
+            {
                 schedule += OnDeath.Invoke; //This avoid race condition when objects kill each other.
+
+                if (gameObject.tag == "Player");
+                {
+                    AudioManager.Instance.PlayGameOverStinger();
+                    Debug.Log("Game Over");
+                }
+            }
+                
             else
                 OnReceiveDamage.Invoke();
 
