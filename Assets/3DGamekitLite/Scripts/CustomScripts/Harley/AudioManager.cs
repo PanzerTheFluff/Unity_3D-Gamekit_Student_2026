@@ -1,10 +1,13 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using FMODUnity;
 using FMOD.Studio;
+using UnityEngine.Serialization;
 
 public class AudioManager : MonoBehaviour
 {
+    
     public enum FMODAction
      {
          Play,
@@ -33,6 +36,35 @@ public class AudioManager : MonoBehaviour
     public string bossParamName;
 
     [Header("Combat")] 
+    [ParamRef] public string combatParam;
+
+    public float combatWaitTime = 3f;
+    public bool inCombat = false;
+
+    public void Combat()
+    {
+        if (!inCombat)
+        {
+            RuntimeManager.StudioSystem.setParameterByName(combatParam, 1);
+            StartCoroutine(CombatTimer());
+            inCombat = true;
+            Debug.Log("combatParam set to 1");
+        }
+
+        if (inCombat)
+        {
+            StopAllCoroutines();
+            StartCoroutine(CombatTimer());
+        }
+    }
+
+    private IEnumerator CombatTimer()
+    {
+        yield return new WaitForSeconds(combatWaitTime);
+        RuntimeManager.StudioSystem.setParameterByName(combatParam, 0);
+        inCombat = false;
+        Debug.Log("combatParam set to 1");
+    }
     public FMODUnity.EventReference combo;
     
     private void Awake()
@@ -51,6 +83,12 @@ public class AudioManager : MonoBehaviour
     }
     public void Play(EventReference MyEvent)
     {
+        if (musicName.isValid())
+        {
+            Stop();
+            musicName.release();
+            return;
+        }
         musicName = RuntimeManager.CreateInstance(MyEvent);
         musicName.start();
         Debug.Log("mp.3 spelas up");
@@ -60,7 +98,6 @@ public class AudioManager : MonoBehaviour
     {
         musicName.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
         Debug.Log("Stoppar musik");
-        
     }
     
     public void PlayGameOverStinger()

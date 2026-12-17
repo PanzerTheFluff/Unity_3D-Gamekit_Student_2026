@@ -18,7 +18,7 @@ namespace Gamekit3D
         public static readonly int hashNearBase = Animator.StringToHash("NearBase");
 
         public static readonly int hashIdleState = Animator.StringToHash("ChomperIdle");
-
+        
         public EnemyController controller { get { return m_Controller; } }
 
         public PlayerController target { get { return m_Target; } }
@@ -77,7 +77,8 @@ namespace Gamekit3D
 
         public void Spotted()
         {
-
+            AudioManager.Instance.Combat();
+            Debug.Log("ChomperSpotted");
         }
 
         protected void OnDisable()

@@ -150,7 +150,8 @@ namespace Gamekit3D
 
         public void Spotted()
         {
-            
+            AudioManager.Instance.Combat();
+            Debug.Log("SpitterSpotted");
         }
 
         public void CheckNeedFleeing()

@@ -60,7 +60,7 @@ namespace Gamekit3D
 
                     if (canSee)
                     {
-                        if (isBoss == true) //&& GrenadierBehaviour.peramater(<-- replace this) == 0
+                        if (isBoss == true) //&& GrenadierBehaviour.parameter(<-- replace this) == 0
                         {
                             AudioManager.Instance.Stop();
                             AudioManager.Instance.PlayBoss();
