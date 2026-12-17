@@ -31,10 +31,25 @@ public class AudioManager : MonoBehaviour
 
     [Header("Boss")] 
     public FMODUnity.EventReference bossTheme;
-
     public int bossStageValue;
     public string bossParamName;
 
+    public void RandomMethod(int number)
+    {
+        switch (number)
+        {
+            case 0:
+                Debug.Log("First stage");
+                break;
+            case 1:
+                Debug.Log("Second stage");
+                break;
+            default:
+                Debug.Log("Third stage");
+                break;
+        }
+    }
+    
     [Header("Combat")] 
     [ParamRef] public string combatParam;
 
